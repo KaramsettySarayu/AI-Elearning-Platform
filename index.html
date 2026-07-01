@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI E-Learning Platform</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%236366f1'/><text x='50' y='68' text-anchor='middle' font-size='50' fill='white'>AI</text></svg>" />
+</head>
+
+<body>
+    <div id="loadingScreen">
+        <div class="loader">
+            <div class="loader-spinner"></div>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <div id="authModal" class="modal active">
+        <div class="modal-content auth-modal">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <div class="auth-logo"><i class="fas fa-graduation-cap"></i><span>AI Learn</span></div>
+                    <p>Your AI-Powered Learning Journey</p>
+                </div>
+                <form id="loginForm" class="auth-form active">
+                    <h2>Welcome Back</h2>
+                    <div class="form-group"><label><i class="fas fa-envelope"></i> Email</label><input type="email"
+                            id="loginEmail" placeholder="Enter your email" required /></div>
+                    <div class="form-group"><label><i class="fas fa-lock"></i> Password</label><input type="password"
+                            id="loginPassword" placeholder="Enter your password" required /></div>
+                    <button type="submit" class="btn-auth"><i class="fas fa-sign-in-alt"></i> Login</button>
+                    <p class="auth-switch">New here? <a href="#" onclick="showRegister()">Create Account</a></p>
+                </form>
+                <form id="registerForm" class="auth-form">
+                    <h2>Create Account</h2>
+                    <div class="form-group"><label><i class="fas fa-user"></i> Full Name</label><input type="text"
+                            id="registerName" placeholder="Enter your full name" required /></div>
+                    <div class="form-group"><label><i class="fas fa-envelope"></i> Email</label><input type="email"
+                            id="registerEmail" placeholder="Enter your email" required /></div>
+                    <div class="form-group"><label><i class="fas fa-lock"></i> Password</label><input type="password"
+                            id="registerPassword" placeholder="Minimum 6 characters" required minlength="6" /></div>
+                    <button type="submit" class="btn-auth"><i class="fas fa-user-plus"></i> Create Account</button>
+                    <p class="auth-switch">Already have an account? <a href="#" onclick="showLogin()">Login</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="app" style="display:none;">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo"><i class="fas fa-graduation-cap"></i><span>AI Learn</span><span
+                        class="nav-badge">BETA</span></div>
+                <div class="nav-links">
+                    <a href="#" onclick="switchTab('dashboard')" class="active"><i class="fas fa-th-large"></i>
+                        Dashboard</a>
+                    <a href="#" onclick="switchTab('courses')"><i class="fas fa-book"></i> Courses</a>
+                    <a href="#" onclick="switchTab('ai-tutor')"><i class="fas fa-robot"></i> AI Tutor</a>
+                    <a href="#" onclick="switchTab('progress')"><i class="fas fa-chart-line"></i> Progress</a>
+                </div>
+                <div class="nav-user">
+                    <div class="user-avatar"><img id="userAvatar"
+                            src="https://ui-avatars.com/api/?name=User&background=6366f1&color=fff" alt="User" /></div>
+                    <span id="userNameDisplay" class="user-name">User</span>
+                    <button class="btn-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="main-container">
+            <aside class="sidebar">
+                <div class="sidebar-menu">
+                    <div class="menu-item active" data-tab="dashboard"><i
+                            class="fas fa-th-large"></i><span>Dashboard</span></div>
+                    <div class="menu-item" data-tab="courses"><i class="fas fa-book"></i><span>My Courses</span><span
+                            class="menu-badge" id="courseBadge">0</span></div>
+                    <div class="menu-item" data-tab="ai-tutor"><i class="fas fa-robot"></i><span>AI Tutor</span></div>
+                    <div class="menu-item" data-tab="progress"><i class="fas fa-chart-line"></i><span>Progress</span>
+                    </div>
+                    <div class="menu-item" data-tab="quiz"><i class="fas fa-puzzle-piece"></i><span>Quizzes</span></div>
+                    <div class="menu-item" data-tab="community"><i class="fas fa-users"></i><span>Community</span></div>
+                    <div class="menu-item" data-tab="profile"><i class="fas fa-user-cog"></i><span>Profile</span></div>
+                </div>
+                <div class="sidebar-footer">
+                    <div class="learning-streak" id="streakDisplay"><i class="fas fa-fire"></i><span>0 Day Streak</span>
+                    </div>
+                    <div class="points-display" id="pointsDisplay"><i class="fas fa-trophy"></i><span>0 Points</span>
+                    </div>
+                    <div class="league-display" id="leagueDisplay"><span>🥉</span><span>Bronze</span></div>
+                </div>
+            </aside>
+
+            <main class="content">
+                <!-- Dashboard -->
+                <section id="dashboard" class="tab-content active">
+                    <div class="dashboard-header">
+                        <div>
+                            <h1>Welcome back, <span id="welcomeName">Student</span>! 👋</h1>
+                            <p>Continue your learning journey</p>
+                        </div>
+                        <button class="btn-ai-assistant" onclick="switchTab('ai-tutor')"><i class="fas fa-sparkles"></i>
+                            AI Assistant</button>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background:#dbeafe;"><i class="fas fa-clock"
+                                    style="color:#3b82f6;"></i></div>
+                            <div class="stat-info">
+                                <h3 id="hoursLearned">0</h3>
+                                <p>Hours Learned</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background:#dcfce7;"><i class="fas fa-check-circle"
+                                    style="color:#22c55e;"></i></div>
+                            <div class="stat-info">
+                                <h3 id="coursesCompleted">0</h3>
+                                <p>Courses Completed</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background:#fef3c7;"><i class="fas fa-trophy"
+                                    style="color:#f59e0b;"></i></div>
+                            <div class="stat-info">
+                                <h3 id="totalPoints">0</h3>
+                                <p>Total Points</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background:#fce4ec;"><i class="fas fa-fire"
+                                    style="color:#ef4444;"></i></div>
+                            <div class="stat-info">
+                                <h3 id="streakDays">0</h3>
+                                <p>Day Streak</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dashboard-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>📚 Continue Learning</h2><a href="#" class="card-link"
+                                    onclick="switchTab('courses')">View All</a>
+                            </div>
+                            <div class="course-progress-list" id="continueLearning">
+                                <p style="color:#64748b;text-align:center;padding:20px;">No courses in progress.</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>🏆 Your League</h2><span class="card-badge" id="leagueBadge">🥉 Bronze</span>
+                            </div>
+                            <div style="text-align:center;padding:20px;">
+                                <div style="font-size:48px;" id="leagueIcon">🥉</div>
+                                <h3 id="leagueName">Bronze</h3>
+                                <p style="color:#64748b;" id="leagueDesc">Keep learning to reach Silver!</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Courses -->
+                <section id="courses" class="tab-content">
+                    <div class="courses-header">
+                        <div>
+                            <h1>All Courses</h1>
+                            <p>Explore our AI-curated course catalog</p>
+                        </div>
+                        <div class="search-filter">
+                            <div class="search-box"><i class="fas fa-search"></i><input type="text"
+                                    placeholder="Search courses..." class="search-input" id="courseSearch" /></div>
+                            <select class="filter-select" id="courseFilter">
+                                <option value="all">All Categories</option>
+                                <option value="Programming">Programming</option>
+                                <option value="Web Development">Web Development</option>
+                                <option value="AI & Machine Learning">AI & Machine Learning</option>
+                                <option value="Data Science">Data Science</option>
+                                <option value="Computer Science">Computer Science</option>
+                                <option value="Cloud Computing">Cloud Computing</option>
+                                <option value="Job Preparation">Job Preparation</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="courses-grid" id="coursesGrid"></div>
+                </section>
+
+                <!-- AI Tutor -->
+                <section id="ai-tutor" class="tab-content">
+                    <div class="ai-tutor-header">
+                        <div>
+                            <h1>🤖 AI Tutor</h1>
+                            <p>Your personal AI learning assistant</p>
+                        </div>
+                        <div class="ai-status"><span class="status-dot online"></span><span>Online</span></div>
+                    </div>
+                    <div class="chat-container">
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="message ai-message">
+                                <div class="message-avatar"><i class="fas fa-robot"></i></div>
+                                <div class="message-content">
+                                    <p>👋 Hello! I'm your AI Tutor. Ask me anything about programming, AI, web
+                                        development, or data science!</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chat-input-container"><input type="text" id="chatInput"
+                                placeholder="Ask your AI tutor anything..." class="chat-input" /><button
+                                id="sendMessage" class="btn-send"><i class="fas fa-paper-plane"></i></button></div>
+                    </div>
+                    <div class="quick-questions">
+                        <h3>Popular Questions</h3>
+                        <div class="quick-questions-grid"><button class="quick-question"
+                                data-question="Explain Python programming">🐍 Python</button><button
+                                class="quick-question" data-question="What is machine learning?">🧠 ML</button><button
+                                class="quick-question" data-question="What is AI?">🤖 AI</button><button
+                                class="quick-question" data-question="How to learn web development?">🌐 Web
+                                Dev</button><button class="quick-question" data-question="What is data science?">📊 Data
+                                Science</button><button class="quick-question"
+                                data-question="What is a neural network?">🧩 Neural Network</button></div>
+                    </div>
+                </section>
+
+                <!-- Progress -->
+                <section id="progress" class="tab-content">
+                    <h1>📊 Your Learning Progress</h1>
+                    <p>Track your journey and see how far you've come</p>
+                    <div class="progress-overview">
+                        <div class="progress-chart-container">
+                            <div class="chart-box"><canvas id="progressChart"></canvas></div>
+                        </div>
+                        <div class="progress-details">
+                            <div class="progress-detail-item">
+                                <h4>Overall Progress</h4>
+                                <div class="overall-progress-circle"><svg viewBox="0 0 36 36">
+                                        <path
+                                            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                                            fill="none" stroke="#e5e7eb" stroke-width="3" />
+                                        <path id="progressCircle"
+                                            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                                            fill="none" stroke="#6366f1" stroke-width="3" stroke-dasharray="0, 100" />
+                                    </svg></div>
+                            </div>
+                            <div class="progress-detail-item">
+                                <h4>Skills</h4>
+                                <div id="skillBars"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Quiz -->
+                <section id="quiz" class="tab-content">
+                    <h1>🧠 Quizzes</h1>
+                    <p>Test your knowledge with 15-question course quizzes</p>
+                    <div class="quiz-container">
+                        <div id="quizSelection">
+                            <h3>Select a course to quiz:</h3>
+                            <div id="quizCourseList" class="quiz-course-list"></div>
+                        </div>
+                        <div id="quizContent" style="display:none;">
+                            <div class="quiz-question">
+                                <h3 id="quizQuestionNumber">Question 1 of 15</h3>
+                                <p id="quizQuestionText">Loading...</p>
+                                <div class="quiz-options" id="quizOptions"></div>
+                            </div>
+                            <div class="quiz-progress">
+                                <div class="quiz-progress-bar">
+                                    <div class="quiz-progress-fill" id="quizProgressFill" style="width:0%;"></div>
+                                </div><button class="btn-next" id="quizNextBtn">Next →</button>
+                            </div>
+                        </div>
+                        <div id="quizResults" style="display:none;">
+                            <h2>🎉 Quiz Complete!</h2>
+                            <div class="quiz-score"><span id="quizScoreDisplay">0</span>%</div>
+                            <p id="quizResultMessage">Great job!</p>
+                            <p id="quizPointsEarned"></p>
+                            <p id="quizLeagueUpdate"></p>
+                            <div id="quizWrongAnswers"></div>
+                            <button class="btn-primary" onclick="resetQuiz()">Try Another Quiz</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Community -->
+                <section id="community" class="tab-content">
+                    <h1>👥 Learning Community</h1>
+                    <p>Connect with fellow learners</p>
+                    <div class="community-actions"><button class="btn-primary" onclick="showCreatePost()"><i
+                                class="fas fa-plus"></i> Create Post</button></div>
+                    <div id="createPostForm" style="display:none;" class="create-post-form"><textarea id="postContent"
+                            placeholder="Share your learning journey..." rows="3"></textarea><button class="btn-primary"
+                            onclick="createPost()"><i class="fas fa-paper-plane"></i> Publish</button><button
+                            class="btn-secondary" onclick="hideCreatePost()">Cancel</button></div>
+                    <div class="community-posts" id="communityPosts"></div>
+                </section>
+
+                <!-- Profile -->
+                <section id="profile" class="tab-content">
+                    <h1>👤 Your Profile</h1>
+                    <p>Manage your account settings</p>
+                    <div class="profile-container">
+                        <div class="profile-card">
+                            <div class="profile-avatar"><img id="profileAvatar" src="" alt="Profile" /></div>
+                            <div class="profile-stats">
+                                <div><span>Points</span><strong id="profilePoints">0</strong></div>
+                                <div><span>Streak</span><strong id="profileStreak">0</strong></div>
+                                <div><span>League</span><strong id="profileLeague">🥉 Bronze</strong></div>
+                                <div><span>Joined</span><strong id="profileJoinDate">-</strong></div>
+                            </div>
+                            <div class="profile-form">
+                                <div class="form-group"><label><i class="fas fa-user"></i> Name</label><input
+                                        type="text" id="profileName" /></div>
+                                <div class="form-group"><label><i class="fas fa-envelope"></i> Email</label><input
+                                        type="email" id="profileEmail" disabled /></div>
+                                <div class="form-group"><label><i class="fas fa-palette"></i> Theme</label><select
+                                        id="profileTheme">
+                                        <option value="default">Default</option>
+                                        <option value="dark">Dark</option>
+                                        <option value="ocean">Ocean</option>
+                                        <option value="sunset">Sunset</option>
+                                        <option value="forest">Forest</option>
+                                        <option value="purple">Purple</option>
+                                        <option value="midnight">Midnight</option>
+                                    </select></div>
+                                <div class="form-group">
+                                    <label><i class="fas fa-user-circle"></i> Choose Avatar</label>
+                                    <div class="avatar-grid" id="avatarContainer">
+                                        <!-- Avatars will load here -->
+                                    </div>
+                                </div>
+                                <button class="btn-primary" id="saveProfile"><i class="fas fa-save"></i> Save
+                                    Changes</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
